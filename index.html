@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7650bd">
+<meta name="description" content="สื่อการเรียนรู้อุปกรณ์คอมพิวเตอร์ด้วยเทคโนโลยีสามมิติ">
+<title>COMPUTER 3D | Computer Components</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+<style>
+:root {
+    --primary:#7954bd;
+    --primary-dark:#51358d;
+    --primary-light:#f0eafa;
+    --bg:#f7f6fc;
+    --white:#fff;
+    --text:#302b40;
+    --muted:#817b91;
+    --border:#eee9f5;
+    --shadow:0 8px 30px rgba(60,40,100,.07);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    font-family:'Prompt',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+header {
+    background:white;
+    padding:17px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 15px rgba(50,30,90,.06);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:700;
+    color:var(--primary);
+    letter-spacing:1px;
+}
+
+.logo span { color:var(--text); }
+
+.header-text {
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:1px;
+}
+
+.container {
+    width:90%;
+    max-width:1120px;
+    margin:35px auto 60px;
+}
+
+.hero {
+    text-align:center;
+    padding:38px 20px;
+    background:linear-gradient(135deg,#eee7fb,#faf8ff,#f0effa);
+    border-radius:24px;
+    margin-bottom:28px;
+}
+
+.hero-tag {
+    display:inline-block;
+    background:white;
+    color:var(--primary);
+    padding:5px 15px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+
+.hero h1 {
+    color:var(--primary-dark);
+    font-size:29px;
+    margin-bottom:8px;
+}
+
+.hero p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.section-heading {
+    font-size:19px;
+    color:var(--primary-dark);
+    margin:28px 0 15px;
+}
+
+.component-menu {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.menu-item {
+    border:1px solid var(--border);
+    background:white;
+    border-radius:14px;
+    padding:14px 10px;
+    text-align:left;
+    font-family:inherit;
+    cursor:pointer;
+    transition:.2s;
+    color:var(--text);
+}
+
+.menu-item:hover,
+.menu-item.active {
+    border-color:var(--primary);
+    background:#f7f2ff;
+    transform:translateY(-2px);
+}
+
+.menu-number {
+    display:block;
+    color:#a58bd2;
+    font-size:11px;
+    font-weight:600;
+}
+
+.menu-title {
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin-top:3px;
+}
+
+.menu-subtitle {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.viewer-card,
+.info-card,
+.content-card,
+.reference-card {
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+}
+
+.viewer-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--primary);
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.counter {
+    background:var(--primary-light);
+    padding:5px 14px;
+    border-radius:30px;
+}
+
+model-viewer {
+    width:100%;
+    height:430px;
+    background:#f7f5fb;
+    border-radius:15px;
+    --poster-color:#f7f5fb;
+}
+
+.viewer-hint {
+    text-align:center;
+    color:#9992a8;
+    font-size:12px;
+    margin-top:12px;
+}
+
+.component-number {
+    color:#9875d5;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.component-name {
+    font-size:27px;
+    color:#493477;
+    margin-top:4px;
+}
+
+.component-english {
+    color:#9b91ad;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.description {
+    color:#655e73;
+    line-height:2;
+    font-size:14px;
+}
+
+.content-title {
+    font-size:19px;
+    color:var(--primary-dark);
+    margin-bottom:14px;
+}
+
+.content-subtitle {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:-10px;
+    margin-bottom:17px;
+}
+
+/* วิวัฒนาการ 3 ยุค */
+.timeline {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+
+.era {
+    border:1px solid var(--border);
+    background:#fcfbff;
+    border-radius:16px;
+    overflow:hidden;
+    transition:.2s;
+}
+
+.era:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(60,40,100,.08);
+}
+
+.era-image-wrap {
+    width:100%;
+    aspect-ratio:16/10;
+    background:#f0edf6;
+    overflow:hidden;
+}
+
+.era-image {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .3s;
+}
+
+.era:hover .era-image {
+    transform:scale(1.04);
+}
+
+.era-content {
+    padding:17px;
+}
+
+.era-label {
+    color:var(--primary);
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.era h3 {
+    font-size:15px;
+    color:#493477;
+    margin-bottom:8px;
+}
+
+.era p {
+    color:#716a7d;
+    font-size:12px;
+    line-height:1.9;
+}
+
+.tech-box {
+    background:#f6f2fc;
+    border-left:4px solid var(--primary);
+    border-radius:12px;
+    padding:20px;
+}
+
+.tech-box h3 {
+    color:var(--primary-dark);
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.tech-box p {
+    font-size:13px;
+    color:#655e73;
+    line-height:1.9;
+}
+
+.tech-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:13px;
+}
+
+.tech-tag {
+    background:white;
+    border:1px solid #e5daf5;
+    border-radius:30px;
+    padding:5px 12px;
+    color:#704bb5;
+    font-size:11px;
+}
+
+.fact-box {
+    background:#fffaf0;
+    border:1px solid #f5e8c9;
+    border-radius:13px;
+    padding:17px;
+    margin-top:15px;
+}
+
+.fact-box strong {
+    color:#946d28;
+    font-size:13px;
+}
+
+.fact-box p {
+    color:#76664b;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.navigation {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:22px;
+}
+
+button.nav-btn {
+    border:none;
+    padding:12px 23px;
+    border-radius:11px;
+    font-family:inherit;
+    font-size:13px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.prev-btn {
+    background:#eeeaf5;
+    color:#614a8c;
+}
+
+.next-btn {
+    background:var(--primary);
+    color:white;
+}
+
+.nav-btn:hover:not(:disabled) {
+    transform:translateY(-2px);
+    filter:brightness(.96);
+}
+
+.nav-btn:disabled {
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.reference-card p {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+.reference-card a {
+    color:var(--primary);
+    font-size:12px;
+    text-decoration:none;
+    display:block;
+    margin:7px 0;
+    overflow-wrap:anywhere;
+}
+
+.reference-card a:hover {
+    text-decoration:underline;
+}
+
+footer {
+    text-align:center;
+    padding:30px 15px;
+    background:white;
+    color:#a19aad;
+    font-size:11px;
+}
+
+@media(max-width:800px) {
+    .component-menu {
+        grid-template-columns:repeat(2,1fr);
+    }
+    .timeline {
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    header { padding:14px 5%; }
+    .logo { font-size:18px; }
+    .header-text { font-size:9px; }
+    .container {
+        width:93%;
+        margin-top:20px;
+    }
+    .hero { padding:28px 15px; }
+    .hero h1 { font-size:22px; }
+    .hero p { font-size:12px; }
+
+    .viewer-card,
+    .info-card,
+    .content-card,
+    .reference-card {
+        padding:19px;
+        border-radius:16px;
+    }
+
+    model-viewer { height:320px; }
+    .component-name { font-size:23px; }
+    .section-heading { font-size:17px; }
+    .menu-item { padding:11px 9px; }
+    .menu-title { font-size:12px; }
+    button.nav-btn {
+        padding:11px 15px;
+        font-size:12px;
+    }
+    .timeline {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">COMPUTER <span>3D</span></div>
+    <div class="header-text">3D COMPUTER COMPONENTS</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-tag">3D INTERACTIVE LEARNING</div>
+    <h1>เรียนรู้อุปกรณ์คอมพิวเตอร์</h1>
+    <p>ศึกษาองค์ประกอบ หน้าที่ และวิวัฒนาการของอุปกรณ์คอมพิวเตอร์ผ่านเทคโนโลยีสามมิติ</p>
+</section>
+
+<h2 class="section-heading">เลือกอุปกรณ์ที่ต้องการเรียนรู้</h2>
+<section class="component-menu" id="componentMenu"></section>
+
+<section class="viewer-card">
+    <div class="viewer-header">
+        <span>3D MODEL VIEWER</span>
+        <span class="counter" id="counter">01 / 08</span>
+    </div>
+
+    <model-viewer
+        id="modelViewer"
+        src="intel_cpu.glb"
+        alt="โมเดลอุปกรณ์คอมพิวเตอร์สามมิติ"
+        camera-controls
+        auto-rotate
+        rotation-per-second="20deg"
+        shadow-intensity="1"
+        environment-image="neutral"
+        exposure="1"
+        camera-orbit="0deg 75deg 105%"
+        min-camera-orbit="auto auto 50%"
+        max-camera-orbit="auto auto 200%"
+        loading="eager">
+    </model-viewer>
+
+    <div class="viewer-hint">
+        ใช้เมาส์ลากหรือใช้นิ้วสัมผัสเพื่อหมุนโมเดล และเลื่อนเพื่อซูม
+    </div>
+</section>
+
+<section class="info-card">
+    <div class="component-number" id="componentNumber">COMPONENT 01</div>
+    <h2 class="component-name" id="componentName"></h2>
+    <div class="component-english" id="componentEnglish"></div>
+    <p class="description" id="componentDescription"></p>
+
+    <div class="navigation">
+        <button class="nav-btn prev-btn" id="prevBtn" onclick="changeItem(-1)">← ก่อนหน้า</button>
+        <button class="nav-btn next-btn" id="nextBtn" onclick="changeItem(1)">ถัดไป →</button>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2 class="content-title">วิวัฒนาการของอุปกรณ์</h2>
+    <p class="content-subtitle">จากเทคโนโลยีในอดีต สู่การพัฒนา และนวัตกรรมในปัจจุบัน</p>
+    <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="content-card">
+    <h2 class="content-title">เทคโนโลยีในปัจจุบัน (2026)</h2>
+    <div class="tech-box">
+        <h3 id="techTitle"></h3>
+        <p id="techDescription"></p>
+        <div class="tech-tags" id="techTags"></div>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2 class="content-title">เกร็ดความรู้เพิ่มเติม</h2>
+    <div class="fact-box">
+        <strong>DID YOU KNOW?</strong>
+        <p id="factText"></p>
+    </div>
+</section>
+
+<section class="reference-card">
+    <h2 class="content-title">แหล่งข้อมูลเพิ่มเติม</h2>
+    <p>แหล่งอ้างอิงสำหรับศึกษาเทคโนโลยีและข้อมูลของอุปกรณ์คอมพิวเตอร์</p>
+    <div id="references"></div>
+</section>
+
+</main>
+
+<footer>
+    สื่อการเรียนรู้ เรื่องอุปกรณ์คอมพิวเตอร์ด้วยเทคโนโลยีสามมิติ
+    <br>
+    COMPUTER COMPONENTS 3D LEARNING MEDIA
+    <br>
+    © 2026 COMPUTER 3D
+</footer>
+
+<script>
+const components = [
+
+{
+name:"หน่วยประมวลผลกลาง",
+english:"Central Processing Unit (CPU)",
+file:"intel_cpu.glb",
+description:"หน่วยประมวลผลกลาง หรือ CPU เป็นอุปกรณ์สำคัญที่ทำหน้าที่ประมวลผลคำสั่ง คำนวณข้อมูล และควบคุมการทำงานของส่วนต่าง ๆ ภายในคอมพิวเตอร์ โดยรับคำสั่งจากโปรแกรม นำมาประมวลผล และส่งผลลัพธ์ไปยังส่วนที่เกี่ยวข้อง เปรียบเสมือนสมองของคอมพิวเตอร์",
+eras:[
+["01","ยุคแรกเริ่ม","คอมพิวเตอร์ยุคแรกใช้หลอดสุญญากาศในการสร้างวงจรประมวลผล ต่อมาพัฒนาเป็นทรานซิสเตอร์และวงจรรวม (IC) ทำให้คอมพิวเตอร์มีขนาดเล็กลงและทำงานได้มีประสิทธิภาพมากขึ้น ในปี ค.ศ. 1971 บริษัท Intel เปิดตัว Intel 4004 ซึ่งเป็นไมโครโปรเซสเซอร์เชิงพาณิชย์รุ่นแรก ๆ ที่สำคัญ","CPU02.jpg"],
+["02","ยุคพัฒนา","CPU พัฒนาจากการประมวลผลแบบ 8 บิต 16 บิต และ 32 บิต ไปสู่ 64 บิต มีการเพิ่มความเร็วสัญญาณนาฬิกา หน่วยความจำแคช และเทคโนโลยี Multi-core ที่ช่วยให้ประมวลผลหลายงานพร้อมกันได้ดีขึ้น","CPU03.jpg"],
+["03","ยุคปัจจุบัน","CPU สมัยใหม่มีหลายแกนประมวลผล ใช้สถาปัตยกรรมที่เน้นประสิทธิภาพและการประหยัดพลังงาน เช่น AMD Ryzen และ Intel Core Ultra บางแพลตฟอร์มยังมีหน่วยประมวลผล AI หรือ NPU ร่วมด้วย","CPU00.jpg"]
+],
+techTitle:"CPU แบบ Multi-core และการประมวลผลอัจฉริยะ",
+techDescription:"CPU รุ่นใหม่มุ่งเน้นการเพิ่มจำนวนแกนประมวลผล ประสิทธิภาพต่อพลังงาน และการรองรับงานหลายประเภท เช่น งานประมวลผลหลายเธรดและงานที่ใช้ AI ทั้งนี้ NPU จะมีเฉพาะในแพลตฟอร์มหรือรุ่นที่รองรับ",
+tags:["Multi-core","Multi-thread","AMD Ryzen","Intel Core Ultra","AI NPU"],
+fact:"CPU ไม่ได้มีหน้าที่คำนวณเพียงอย่างเดียว แต่ยังควบคุมลำดับการทำงานของคำสั่งและประสานการทำงานกับหน่วยความจำและอุปกรณ์อื่น ๆ ด้วย",
+refs:[
+["AMD Ryzen Desktop Processors","https://www.amd.com/en/products/processors/desktops/ryzen.html"],
+["Intel Core Ultra Desktop Processors","https://www.intel.com/content/www/us/en/products/docs/processors/core-ultra/core-ultra-desktop-processors-series-2-brief.html"]
+]
+},
+
+{
+name:"หน่วยความจำแรม",
+english:"Random Access Memory (RAM)",
+file:"crucial_8_gb_ddr4_2133_ram.glb",
+description:"RAM เป็นหน่วยความจำหลักที่ใช้เก็บข้อมูลและคำสั่งของโปรแกรมที่กำลังทำงานอยู่ เพื่อให้ CPU สามารถเข้าถึงข้อมูลได้อย่างรวดเร็ว RAM เป็นหน่วยความจำแบบชั่วคราว เมื่อปิดเครื่องหรือไฟฟ้าดับ ข้อมูลที่เก็บอยู่ใน RAM จะหายไป",
+eras:[
+["01","ยุคแรกเริ่ม","คอมพิวเตอร์ในอดีตใช้หน่วยความจำหลายรูปแบบ เช่น Magnetic Drum และ Magnetic Core Memory ซึ่งใช้หลักการทางแม่เหล็กในการจัดเก็บข้อมูล ก่อนพัฒนาไปสู่หน่วยความจำสารกึ่งตัวนำ","แรมยุคแรกๆ.jpg"],
+["02","ยุคพัฒนา","มีการพัฒนา DRAM และ SDRAM รวมถึงหน่วยความจำแบบ DDR ที่เพิ่มอัตราการรับส่งข้อมูลอย่างต่อเนื่อง ตั้งแต่ DDR, DDR2, DDR3 จนถึง DDR4 ทำให้คอมพิวเตอร์รองรับโปรแกรมและงานที่ซับซ้อนขึ้น","ram01.jpg"],
+["03","ยุคปัจจุบัน","DDR5 เป็นมาตรฐานหน่วยความจำหลักที่พบในคอมพิวเตอร์รุ่นใหม่จำนวนมาก มีแบนด์วิดท์สูงขึ้นและรองรับความจุต่อโมดูลที่เพิ่มขึ้น ส่วน DDR4 ยังคงใช้งานได้ในระบบรุ่นก่อน","RAm04.jpg"]
+],
+techTitle:"DDR5 SDRAM",
+techDescription:"DDR5 เป็นหน่วยความจำรุ่นที่ 5 ของตระกูล Double Data Rate มีความเร็วเริ่มต้นตามมาตรฐานที่ 4,800 MT/s และสามารถพัฒนาความเร็วได้สูงขึ้นตามรุ่นของหน่วยความจำและการรองรับของระบบ",
+tags:["DDR5","Dual Channel","XMP","AMD EXPO","High Bandwidth"],
+fact:"RAM แตกต่างจาก SSD เพราะ RAM ใช้เก็บข้อมูลชั่วคราวขณะเปิดเครื่อง ส่วน SSD ใช้เก็บข้อมูลระยะยาวแม้ปิดเครื่องแล้ว",
+refs:[
+["Kingston - DDR5 Overview","https://www.kingston.com/en/blog/pc-performance/ddr5-overview"],
+["JEDEC - Memory Standards","https://www.jedec.org/standards-documents"]
+]
+},
+
+{
+name:"เมนบอร์ด",
+english:"Motherboard",
+file:"mainboard.glb",
+description:"เมนบอร์ดเป็นแผงวงจรหลักของคอมพิวเตอร์ ทำหน้าที่เชื่อมต่อและประสานการทำงานระหว่างอุปกรณ์ต่าง ๆ เช่น CPU, RAM, การ์ดจอ และอุปกรณ์จัดเก็บข้อมูล รวมถึงเป็นศูนย์กลางสำหรับการรับส่งข้อมูลและจ่ายพลังงานไปยังส่วนประกอบที่เกี่ยวข้อง",
+eras:[
+["01","ยุคแรกเริ่ม","คอมพิวเตอร์ยุคแรกใช้วงจรและแผงวงจรหลายส่วนแยกจากกัน ต่อมามีการรวมวงจรและอุปกรณ์ควบคุมไว้บนแผงวงจรหลัก ทำให้การเชื่อมต่อส่วนประกอบเป็นระบบมากขึ้น","main00.jpg"],
+["02","ยุคพัฒนา","มีการพัฒนารูปแบบมาตรฐาน เช่น AT และ ATX พร้อมช่องเสียบ CPU, RAM, PCI และ SATA ช่วยให้ผู้ใช้สามารถประกอบคอมพิวเตอร์และเปลี่ยนอุปกรณ์ได้สะดวกขึ้น","160948-2.jpg"],
+["03","ยุคปัจจุบัน","เมนบอร์ดรุ่นใหม่รองรับ DDR5, PCIe 5.0, M.2 NVMe และ USB Type-C บางรุ่นรองรับ Wi-Fi 7 และ USB4 ด้วย โดยต้องเลือก Socket และ Chipset ให้ตรงกับ CPU ที่ใช้งาน","Motherboard01.jpg"]
+],
+techTitle:"เมนบอร์ดที่รองรับ DDR5 และ PCIe 5.0",
+techDescription:"เมนบอร์ดสมัยใหม่รองรับการเชื่อมต่อความเร็วสูง เช่น PCIe 5.0 สำหรับการ์ดจอหรือ SSD แบบ M.2 NVMe และรองรับ DDR5 ต้องเลือก Socket และ Chipset ให้ตรงกับ CPU ที่ใช้งาน",
+tags:["DDR5","PCIe 5.0","M.2 NVMe","USB-C","Wi-Fi 7"],
+fact:"เมนบอร์ดแต่ละรุ่นมี Socket และ Chipset แตกต่างกัน จึงต้องตรวจสอบความเข้ากันได้ก่อนเลือกซื้อ CPU และ RAM",
+refs:[
+["ASUS Motherboards","https://www.asus.com/motherboards-components/motherboards/all-series/"],
+["AMD AM5 Motherboards","https://www.amd.com/en/products/processors/chipsets/am5.html"]
+]
+},
+
+{
+name:"อุปกรณ์จัดเก็บข้อมูล",
+english:"Storage Device",
+file:"samsung_990_pro_ssd.glb",
+description:"อุปกรณ์จัดเก็บข้อมูลทำหน้าที่บันทึกระบบปฏิบัติการ โปรแกรม เอกสาร รูปภาพ วิดีโอ และไฟล์ต่าง ๆ เพื่อให้สามารถเรียกใช้งานได้ในภายหลัง ข้อมูลยังคงอยู่แม้ปิดเครื่อง โดยมีอุปกรณ์หลายประเภท เช่น HDD, SSD และอุปกรณ์จัดเก็บข้อมูลแบบพกพา",
+eras:[
+["01","ยุคแรกเริ่ม","การจัดเก็บข้อมูลเริ่มจากบัตรเจาะรู (Punch Card) เทปแม่เหล็ก ดรัมแม่เหล็ก และหน่วยความจำแกนแม่เหล็ก ซึ่งมีข้อจำกัดด้านความจุ ขนาด และความเร็วในการเข้าถึงข้อมูล","RT.png"],
+["02","ยุคพัฒนา","มีการพัฒนาฟลอปปีดิสก์ CD และ DVD รวมถึงฮาร์ดดิสก์ (HDD) ที่ใช้จานแม่เหล็กหมุนเพื่อจัดเก็บข้อมูล ทำให้สามารถเก็บข้อมูลได้มากขึ้นและใช้งานได้สะดวกกว่าเดิม","CDDVD.png"],
+["03","ยุคปัจจุบัน","SSD ได้รับความนิยมเพิ่มขึ้นเนื่องจากไม่มีจานหมุนและมีความเร็วสูง โดยเฉพาะ M.2 NVMe ที่เชื่อมต่อผ่าน PCIe ส่วน HDD ยังคงมีการใช้งานสำหรับจัดเก็บข้อมูลจำนวนมาก","HDD.png"]
+],
+techTitle:"SSD แบบ M.2 NVMe และ PCIe",
+techDescription:"SSD แบบ NVMe ใช้หน่วยความจำแฟลชและเชื่อมต่อผ่าน PCIe เพื่อรับส่งข้อมูลอย่างรวดเร็ว ส่วน SATA SSD และ HDD ยังคงมีการใช้งานตามความต้องการและงบประมาณ",
+tags:["NVMe","M.2","PCIe 4.0","PCIe 5.0","SSD","HDD"],
+fact:"SSD ไม่มีจานแม่เหล็กหมุนเหมือน HDD จึงมีเสียงรบกวนน้อยกว่าและเข้าถึงข้อมูลได้รวดเร็ว",
+refs:[
+["Samsung SSD","https://www.samsung.com/semiconductor/minisite/ssd/"],
+["Kingston SSD","https://www.kingston.com/en/ssd"]
+]
+},
+
+{
+name:"การ์ดจอ",
+english:"Graphics Processing Unit (GPU)",
+file:"rx_480_gpu.glb",
+description:"GPU เป็นหน่วยประมวลผลกราฟิกที่ทำหน้าที่คำนวณข้อมูลภาพ วิดีโอ ภาพเคลื่อนไหว และกราฟิกสามมิติ ช่วยสร้างภาพเพื่อแสดงผลบนหน้าจอ นอกจากนี้ GPU ยังสามารถช่วยประมวลผลข้อมูลแบบขนาน งาน AI และงานด้านวิทยาศาสตร์ได้อีกด้วย",
+eras:[
+["01","ยุคแรกเริ่ม","คอมพิวเตอร์ใช้การ์ดแสดงผลแบบพื้นฐานเพื่อแสดงข้อความและภาพบนหน้าจอ ต่อมาพัฒนาเป็นการ์ด VGA ที่รองรับการแสดงผลสีและความละเอียดที่ดีขึ้น","GPU03.jpg"],
+["02","ยุคพัฒนา","การ์ดจอเริ่มรองรับกราฟิก 2D และ 3D มีการพัฒนา GPU ที่สามารถคำนวณกราฟิกได้ด้วยตัวเอง ช่วยให้เกมและโปรแกรมออกแบบสามารถแสดงภาพที่ซับซ้อนมากขึ้น","GPU01.jpg"],
+["03","ยุคปัจจุบัน","GPU รุ่นใหม่มีหน่วยประมวลผลเฉพาะทางสำหรับ Ray Tracing และ AI เช่น NVIDIA GeForce RTX 50 Series และ AMD Radeon RX 9000 Series","GPU04.jpg"]
+],
+techTitle:"GPU ที่รองรับ Ray Tracing และ AI",
+techDescription:"การ์ดจอรุ่นใหม่เน้นการประมวลผลภาพที่สมจริงและการใช้ AI ช่วยเพิ่มประสิทธิภาพการแสดงผล เช่น NVIDIA DLSS และ AMD FSR ทั้งนี้เทคโนโลยีและหน่วยความจำขึ้นอยู่กับรุ่นของการ์ดจอ",
+tags:["Ray Tracing","AI Upscaling","GDDR7","DLSS","FSR"],
+fact:"GPU มีความสามารถในการประมวลผลข้อมูลจำนวนมากพร้อมกัน จึงเหมาะกับงานกราฟิกสามมิติ การตัดต่อวิดีโอ และงาน AI บางประเภท",
+refs:[
+["NVIDIA GeForce RTX 50 Series","https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/"],
+["AMD Radeon RX Graphics","https://www.amd.com/en/products/graphics/desktops/radeon.html"]
+]
+},
+
+{
+name:"พาวเวอร์ซัพพลาย",
+english:"Power Supply Unit (PSU)",
+file:"psu_power_supply_unit.glb",
+description:"พาวเวอร์ซัพพลาย หรือ PSU เป็นอุปกรณ์จ่ายพลังงานให้กับคอมพิวเตอร์ ทำหน้าที่แปลงกระแสไฟฟ้าสลับ (AC) จากเต้ารับให้เป็นกระแสไฟฟ้าตรง (DC) ในระดับแรงดันที่เหมาะสม เช่น 12V, 5V และ 3.3V เพื่อให้อุปกรณ์ภายในคอมพิวเตอร์สามารถทำงานได้",
+eras:[
+["01","ยุคแรกเริ่ม","คอมพิวเตอร์ในอดีตใช้แหล่งจ่ายไฟที่มีขนาดใหญ่และรูปแบบการเชื่อมต่อเฉพาะของแต่ละระบบ ต่อมามีมาตรฐาน AT ที่ใช้กับคอมพิวเตอร์ส่วนบุคคล","PSU02.jpg"],
+["02","ยุคพัฒนา","พัฒนามาเป็นมาตรฐาน ATX เพิ่มการควบคุมการจ่ายไฟและการเชื่อมต่อให้เหมาะกับเมนบอร์ดและอุปกรณ์รุ่นใหม่ มีการพัฒนาประสิทธิภาพการแปลงพลังงานและมาตรฐาน 80 PLUS","PSU04.jpg"],
+["03","ยุคปัจจุบัน","PSU รุ่นใหม่มีมาตรฐาน ATX 3.x ในบางรุ่น รองรับการเปลี่ยนแปลงโหลดพลังงานของการ์ดจอสมัยใหม่ และอาจมีหัวต่อ 12V-2x6 รวมถึงระบบ Modular ที่ช่วยจัดการสายไฟได้สะดวก","PSU44.png"]
+],
+techTitle:"ATX 3.x และระบบ Modular",
+techDescription:"พาวเวอร์ซัพพลายรุ่นใหม่บางรุ่นออกแบบตามมาตรฐาน ATX 3.0 หรือ ATX 3.1 เพื่อรองรับการเปลี่ยนแปลงของโหลดพลังงานในระบบสมัยใหม่ รุ่นที่รองรับอาจมีหัวต่อ 12V-2x6 และระบบ Fully Modular",
+tags:["ATX 3.0","ATX 3.1","12V-2x6","80 PLUS","Fully Modular"],
+fact:"ค่า 80 PLUS เป็นการรับรองประสิทธิภาพการแปลงพลังงานตามระดับที่กำหนด ไม่ได้หมายความว่า PSU ทุกตัวที่มีวัตต์สูงจะมีคุณภาพดีเสมอไป",
+refs:[
+["Intel ATX Specifications","https://www.intel.com/content/www/us/en/design/products-and-solutions/processors-and-chipsets/platforms/atx-power-supply-design-guide.html"],
+["Cybenetics PSU Certification","https://www.cybenetics.com/"]
+]
+},
+
+{
+name:"ระบบระบายความร้อน",
+english:"Cooling System",
+file:"cpu_cooler.glb",
+description:"ระบบระบายความร้อนทำหน้าที่ควบคุมอุณหภูมิของอุปกรณ์ภายในคอมพิวเตอร์ โดยเฉพาะ CPU และ GPU ที่เกิดความร้อนขณะทำงาน หากอุณหภูมิสูงเกินไปอาจทำให้ประสิทธิภาพลดลงหรืออุปกรณ์ทำงานผิดปกติ ระบบระบายความร้อนจึงช่วยรักษาอุณหภูมิให้เหมาะสม",
+eras:[
+["01","ยุคแรกเริ่ม","คอมพิวเตอร์ใช้การระบายความร้อนตามธรรมชาติและแผ่นโลหะช่วยกระจายความร้อน (Heatsink) เนื่องจากอุปกรณ์มีความร้อนและกำลังไฟที่ต้องจัดการไม่สูงเท่าระบบสมัยใหม่","FAN.jpg"],
+["02","ยุคพัฒนา","เริ่มมีการติดตั้งพัดลมเข้ากับ Heatsink และเพิ่มพัดลมภายในเคส ต่อมามีการพัฒนาระบบระบายความร้อนด้วยของเหลวเพื่อรองรับ CPU ที่มีประสิทธิภาพสูงขึ้น","ระบายความร้อน01.jpg"],
+["03","ยุคปัจจุบัน","นิยมใช้ระบบ Air Cooling และ AIO Liquid Cooling ที่ประกอบด้วยปั๊ม ท่อส่งของเหลว หม้อน้ำ และพัดลม บางระบบใช้พัดลมที่ควบคุมรอบตามอุณหภูมิและมีไฟ RGB","FAN1.jpg"]
+],
+techTitle:"Air Cooling และ AIO Liquid Cooling",
+techDescription:"ระบบ Air Cooling ใช้ Heatsink และพัดลมช่วยถ่ายเทความร้อน ส่วน AIO Liquid Cooling ใช้ของเหลวหมุนเวียนผ่านชุดปั๊มและหม้อน้ำเพื่อระบายความร้อน การเลือกใช้ควรพิจารณากำลังความร้อนของ CPU และพื้นที่ติดตั้ง",
+tags:["Air Cooling","AIO Liquid Cooling","Heatsink","Radiator","PWM Fan"],
+fact:"ระบบระบายความร้อนด้วยของเหลวแบบ AIO เป็นชุดปิดที่ประกอบสำเร็จจากโรงงาน ผู้ใช้ไม่จำเป็นต้องเติมหรือผสมน้ำยาหล่อเย็นในการใช้งานตามปกติ",
+refs:[
+["CORSAIR CPU Cooling","https://www.corsair.com/us/en/c/cpu-coolers"],
+["Noctua Cooling Guides","https://www.noctua.at/"]
+]
+},
+
+{
+name:"เคสคอมพิวเตอร์",
+english:"Computer Case",
+file:"pc-case.glb",
+description:"เคสคอมพิวเตอร์เป็นโครงสร้างภายนอกที่ใช้ติดตั้งและปกป้องอุปกรณ์ภายใน เช่น เมนบอร์ด CPU การ์ดจอ และพาวเวอร์ซัพพลาย นอกจากนี้ยังช่วยจัดระเบียบสายไฟ รองรับพัดลมและระบบระบายความร้อน รวมถึงช่วยป้องกันฝุ่นและการกระแทกในระดับหนึ่ง",
+eras:[
+["01","ยุคแรกเริ่ม","เคสคอมพิวเตอร์ในอดีตมักเป็นกล่องโลหะสีเบจ มีรูปทรงเรียบง่ายและมีขนาดใหญ่ เพื่อรองรับเมนบอร์ดและอุปกรณ์จัดเก็บข้อมูลที่มีขนาดค่อนข้างมาก","เคสคอมพิวเตอร์02.jpg"],
+["02","ยุคพัฒนา","มีการพัฒนาเคสแบบ Desktop และ Tower เพิ่มช่องติดตั้งพัดลม ช่องระบายอากาศ และฝาข้างที่เปิดเพื่อประกอบหรือบำรุงรักษาอุปกรณ์ได้สะดวกขึ้น","เคสคอมพิวเตอร์03.jpg"],
+["03","ยุคปัจจุบัน","เคสมีหลายขนาด เช่น Mini-ITX, Micro-ATX และ Mid Tower รวมถึงเคสแบบ Panoramic ที่ใช้กระจกหลายด้าน มีการออกแบบ Airflow และรองรับพัดลมกับหม้อน้ำหลายขนาด","CASE.png"]
+],
+techTitle:"เคสสมัยใหม่และการออกแบบ Airflow",
+techDescription:"เคสรุ่นใหม่ให้ความสำคัญกับการไหลเวียนอากาศ (Airflow) พื้นที่ติดตั้งการ์ดจอขนาดใหญ่ การรองรับหม้อน้ำ และการจัดสายไฟ บางรุ่นใช้กระจก Tempered Glass หรือดีไซน์ Panoramic เพื่อให้มองเห็นอุปกรณ์ภายในได้ชัดเจน",
+tags:["Mid Tower","Mini-ITX","Micro-ATX","Panoramic Case","Airflow"],
+fact:"การเลือกเคสต้องตรวจสอบขนาดเมนบอร์ด ความยาวการ์ดจอ ความสูงชุดระบายความร้อน และพื้นที่ติดตั้งพาวเวอร์ซัพพลายให้เหมาะสม",
+refs:[
+["Corsair PC Cases","https://www.corsair.com/us/en/c/pc-cases"],
+["Cooler Master Cases","https://www.coolermaster.com/"]
+]
+}
+
+];
+
+const menu = document.getElementById("componentMenu");
+const modelViewer = document.getElementById("modelViewer");
+let currentIndex = 0;
+
+const $ = id => document.getElementById(id);
+
+function createMenu() {
+    menu.innerHTML = "";
+
+    components.forEach((item,index) => {
+        const button = document.createElement("button");
+        button.className = "menu-item";
+        button.type = "button";
+
+        button.innerHTML = `
+            <span class="menu-number">COMPONENT ${String(index+1).padStart(2,"0")}</span>
+            <span class="menu-title">${item.name}</span>
+            <span class="menu-subtitle">${item.english}</span>
+        `;
+
+        button.addEventListener("click", () => {
+            currentIndex = index;
+            showItem();
+            window.scrollTo({top:0,behavior:"smooth"});
+        });
+
+        menu.appendChild(button);
+    });
+}
+
+function showItem() {
+    const item = components[currentIndex];
+
+    // เปลี่ยนโมเดล 3 มิติ
+    modelViewer.src = item.file;
+    modelViewer.alt = "โมเดลสามมิติ " + item.name;
+
+    $("counter").textContent =
+        String(currentIndex+1).padStart(2,"0") + " / 08";
+
+    $("componentNumber").textContent =
+        "COMPONENT " + String(currentIndex+1).padStart(2,"0");
+
+    $("componentName").textContent = item.name;
+    $("componentEnglish").textContent = item.english;
+    $("componentDescription").textContent = item.description;
+
+    // แสดงภาพประกอบวิวัฒนาการทั้ง 3 ยุค
+    $("timeline").innerHTML = item.eras.map(era => `
+        <article class="era">
+            <div class="era-image-wrap">
+                <img
+                    class="era-image"
+                    src="images/${encodeURIComponent(era[3]).replace(/%2F/g,'/')}"
+                    alt="${item.name} ${era[1]}"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.parentElement.style.display='none';"
+                >
+            </div>
+            <div class="era-content">
+                <div class="era-label">${era[0]} / EVOLUTION</div>
+                <h3>${era[1]}</h3>
+                <p>${era[2]}</p>
+            </div>
+        </article>
+    `).join("");
+
+    $("techTitle").textContent = item.techTitle;
+    $("techDescription").textContent = item.techDescription;
+
+    $("techTags").innerHTML = item.tags.map(tag =>
+        `<span class="tech-tag">${tag}</span>`
+    ).join("");
+
+    $("factText").textContent = item.fact;
+
+    $("references").innerHTML = item.refs.map(ref =>
+        `<a href="${ref[1]}" target="_blank" rel="noopener noreferrer">${ref[0]} ↗</a>`
+    ).join("");
+
+    $("prevBtn").disabled = currentIndex === 0;
+    $("nextBtn").disabled = currentIndex === components.length-1;
+
+    document.querySelectorAll(".menu-item").forEach((button,index) => {
+        button.classList.toggle("active",index === currentIndex);
+        button.setAttribute("aria-current",
+            index === currentIndex ? "true" : "false");
+    });
+}
+
+function changeItem(direction) {
+    const nextIndex = currentIndex + direction;
+
+    if(nextIndex < 0 || nextIndex >= components.length) return;
+
+    currentIndex = nextIndex;
+    showItem();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.addEventListener("keydown",event => {
+    if(event.key === "ArrowRight") changeItem(1);
+    if(event.key === "ArrowLeft") changeItem(-1);
+});
+
+createMenu();
+showItem();
+</script>
+
+</body>
+</html>
